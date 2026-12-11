@@ -1,0 +1,8 @@
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.3.230
+opencv-python==4.12.0.88
+numpy==2.2.6
+scipy==1.17.1
+threadpoolctl==3.8.0
+sahi==0.11.23

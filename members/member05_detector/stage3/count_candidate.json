@@ -1,0 +1,11 @@
+{
+  "method": "mobilesam-agreement+IoS",
+  "settings": [
+    "mobilesam",
+    "agreement",
+    "box",
+    false
+  ],
+  "freeze_sha256": "f36a39e427e1c2f0dc4e846af40f165acec01c42797d46ebc58423ad723933e0",
+  "selection": "Locked before this rerun using the prior experiment"
+}

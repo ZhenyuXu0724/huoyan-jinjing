@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>火眼金睛 · Group 05 现场检查台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="page-head">
+    <div class="shell headline">
+      <div>
+        <p class="course">GROUP 05 / STAGE 2</p>
+        <h1>火眼金睛<span>现场检查台</span></h1>
+      </div>
+      <p id="model-health" class="system-status" aria-live="polite">正在连接本机模型</p>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="card source" aria-label="采集设置">
+      <label>摄像头
+        <select id="device"><option value="">默认摄像头</option></select>
+      </label>
+      <label>分辨率
+        <select id="resolution">
+          <option value="1280x720" selected>1280 × 720</option>
+          <option value="1920x1080">1920 × 1080</option>
+          <option value="640x480">640 × 480</option>
+        </select>
+      </label>
+      <div class="controls">
+        <button id="open">打开摄像头</button>
+        <button id="close" disabled>关闭</button>
+      </div>
+      <label class="file">打开本地照片<input id="upload" type="file" accept="image/jpeg,image/png,image/bmp,image/webp"></label>
+    </section>
+
+    <div class="workspace">
+      <section class="card capture" aria-label="现场采集和检测画面">
+        <div class="card-head">
+          <div class="view-picker" role="group" aria-label="画面视图">
+            <button id="view-camera" aria-pressed="true">实时取景</button>
+            <button id="view-result" aria-pressed="false">检测画面</button>
+          </div>
+          <span id="camera-state" class="tag">摄像头关闭</span>
+        </div>
+        <div class="viewer" id="viewer">
+          <video id="video" autoplay muted playsinline hidden></video>
+          <canvas id="canvas" hidden aria-label="原图和模型检测框"></canvas>
+          <p id="empty-view">打开摄像头后拍照检测</p>
+        </div>
+        <p id="frame-info" class="detail">等待采集</p>
+        <div class="controls primary-actions">
+          <button class="primary" id="capture" disabled>拍照检测</button>
+          <button id="live" disabled>连续检测</button>
+          <button id="stop" disabled>停止</button>
+          <button id="rerun" disabled>用当前照片检测</button>
+        </div>
+        <p id="notice" role="status">iPhone USB 接入后，在摄像头列表中选择 Camo Camera。</p>
+        <div class="controls exports">
+          <button id="photo" disabled>保存原始画面</button>
+          <button id="result-image" disabled>保存检测画面</button>
+          <button id="save" disabled>导出结果 JSON</button>
+          <button id="csv" disabled>导出计数 CSV</button>
+        </div>
+      </section>
+
+      <div class="right">
+        <section class="card results" aria-label="零件识别结果">
+          <div class="model-selection">
+            <label>当前模型
+              <select id="model">
+                <option value="">加载模型中</option>
+              </select>
+            </label>
+            <span id="decision" class="decision" aria-live="polite">待检测</span>
+          </div>
+          <p id="score" class="detail">YOLO 显示检测框、未校准分数及计数。</p>
+          <table>
+            <thead><tr><th scope="col">零件</th><th scope="col">预期</th><th scope="col">检测</th><th scope="col">差异</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="unknown" id="unknown-warning">
+            <span>目录外零件</span>
+            <strong id="unknown">—</strong>
+          </div>
+        </section>
+
+        <section class="card latency" aria-label="现场响应时间">
+          <div class="card-head">
+            <h2>现场响应时间</h2>
+            <button id="benchmark" disabled>测量 20 个新帧</button>
+          </div>
+          <p id="timing" class="detail">采集新帧后显示本次响应时间。</p>
+          <div id="history" aria-live="polite"></div>
+          <div class="controls exports">
+            <button id="latency" disabled>导出耗时 CSV</button>
+            <button id="latency-summary" disabled>导出统计 CSV</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
