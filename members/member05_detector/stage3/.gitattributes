@@ -1,0 +1,3 @@
+* text eol=lf
+freeze.json -text
+count_candidate.json -text
